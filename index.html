@@ -1,97 +1,82 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>coder-app-name</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    <title>Cooperativa San Francisco Javier | Santiago, República Dominicana</title>
+    <meta
+      name="description"
+      content="Cooperativa San Francisco Javier, INC. en Santiago de los Caballeros. Conoce nuestros servicios, opciones de ahorro, financiamiento y atención a socios."
     />
-    <style>
-      /* 内联样式确保主题色立即生效，避免闪烁 */
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-      }
-      html.light,
-      html.light body {
-        background-color: #ffffff !important;
-        color: #000000;
-      }
-      html.dark,
-      html.dark body {
-        background-color: #1a1a1a !important;
-        color: #ffffff;
-      }
-    </style>
-    <script>
-      // 在 React 加载前立即设置主题，避免闪烁
-      (function () {
-        const isInIframe = window.self !== window.top;
+    <!-- SUSTITUIR por el dominio oficial cuando esté disponible -->
+    <link rel="canonical" href="https://www.coopsanfranciscojavier.com.do/" />
+    <meta name="theme-color" content="#0F5D48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-        function applyThemeToDOM(theme) {
-          document.documentElement.classList.remove("light", "dark");
-          document.documentElement.classList.add(theme);
-          document.documentElement.setAttribute("data-theme", theme);
-        }
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cooperativa San Francisco Javier, INC." />
+    <meta property="og:title" content="Cooperativa San Francisco Javier | Santiago, República Dominicana" />
+    <meta
+      property="og:description"
+      content="Cooperativa de ahorro y crédito en Santiago de los Caballeros. Ahorro, financiamiento, educación financiera y atención cercana a nuestros socios."
+    />
+    <meta property="og:locale" content="es_DO" />
+    <!-- SUSTITUIR por el dominio oficial cuando esté disponible -->
+    <meta property="og:url" content="https://www.coopsanfranciscojavier.com.do/" />
 
-        if (isInIframe) {
-          // 监听父窗口主动推送的主题消息
-          window.addEventListener("message", function (event) {
-            if (event.data && typeof event.data.theme === "string") {
-              const theme = event.data.theme;
-              if (theme === "light" || theme === "dark") {
-                applyThemeToDOM(theme);
-              }
-            }
-          });
-        } else {
-          // 非 iframe 环境，使用默认 light 主题
-          applyThemeToDOM("light");
-        }
-      })();
-    </script>
-      <script>
-      (function () {
-        if (window.self === window.top) return;
-        var reported = {};
-        window.addEventListener("error", function (event) {
-          // 资源加载失败的 error 事件没有 message，此处仅上报 JS 运行时错误
-          if (!event || !event.message) return;
-          var key =
-            event.message + "|" + (event.filename || "") + "|" + (event.lineno || 0);
-          if (reported[key]) return; // 相同错误只上报一次，避免渲染循环刷屏
-          reported[key] = true;
-          try {
-            window.parent.postMessage(
-              {
-                type: "sandbox-runtime-error",
-                payload: {
-                  message: String(event.message).slice(0, 500),
-                  filename: event.filename || "",
-                  lineno: event.lineno || 0,
-                  colno: event.colno || 0,
-                  stack:
-                    event.error && event.error.stack
-                      ? String(event.error.stack).slice(0, 2000)
-                      : ""
-                }
-              },
-              "*"
-            );
-          } catch (e) {
-            /* 上报失败不影响页面运行 */
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Cooperativa San Francisco Javier | Santiago, R.D." />
+    <meta
+      name="twitter:description"
+      content="Cooperativa de ahorro y crédito en Santiago de los Caballeros. Ahorro, financiamiento y atención cercana a nuestros socios."
+    />
+
+    <!-- Tipografías: Archivo (títulos) + Manrope (cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Datos estructurados: SOLO información institucional confirmada -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["FinancialService", "Organization"],
+        "name": "Cooperativa San Francisco Javier, INC.",
+        "alternateName": "Cooperativa San Francisco Javier",
+        "description": "Cooperativa de ahorro y crédito en Santiago de los Caballeros, República Dominicana.",
+        "telephone": "+1-829-864-8524",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Carretera Luperón esquina Calle Olivo, frente a Trébol II, Los Cerros de Gurabo",
+          "addressLocality": "Santiago de los Caballeros",
+          "addressRegion": "Santiago",
+          "addressCountry": "DO"
+        },
+        "areaServed": "Santiago de los Caballeros, República Dominicana",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "08:00",
+            "closes": "12:00"
           }
-        });
-      })();
+        ]
+      }
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

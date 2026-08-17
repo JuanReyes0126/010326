@@ -3,3 +3,14 @@ node_modules/
 dist/
 build/
 *.log
+
+# Secretos y configuración local — NUNCA subir
+.env
+.env.local
+.env.*.local
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,1 +1,323 @@
 @import "tailwindcss";
+
+/* ============================================================
+   COOPERATIVA SAN FRANCISCO JAVIER — TOKENS DE IDENTIDAD
+   ------------------------------------------------------------
+   La identidad cromática oficial será definida cuando se
+   entregue el logotipo institucional. Para actualizar toda la
+   marca, modifique ÚNICAMENTE las variables de :root.
+   Los valores actuales son provisionales (verde institucional
+   + oro caribeño) y NO representan la identidad oficial.
+   ============================================================ */
+:root {
+  --primary: #0f5d48;        /* Verde institucional */
+  --primary-dark: #0b4234;
+  --primary-deep: #072b22;
+  --primary-soft: #e9f1ec;
+  --accent: #d9a52e;         /* Oro caribeño */
+  --accent-dark: #b3850f;
+  --accent-soft: #f6ecd4;
+  --ink: #0c211b;            /* Fondos oscuros institucionales */
+  --background: #f6f8f6;
+  --surface: #ffffff;
+  --text: #152219;
+  --muted: #5a6a62;
+  --border: #e1e8e3;
+  --success: #1f7a3d;
+  --warning: #a96f1d;
+  --danger: #b3372e;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-inktext: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(12 33 27 / 0.05), 0 10px 30px -14px rgb(12 33 27 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(12 33 27 / 0.06), 0 22px 48px -18px rgb(12 33 27 / 0.28);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 {
+  font-family: "Archivo", "Manrope", sans-serif;
+  letter-spacing: -0.02em;
+}
+::selection {
+  background: var(--accent);
+  color: var(--primary-deep);
+}
+:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+img { max-width: 100%; }
+
+/* ---------- Utilidades de marca ---------- */
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
+@media (min-width: 1280px) { .wrap { padding-inline: 2.5rem; } }
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.kicker::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--accent);
+  transform: rotate(45deg);
+  flex: none;
+}
+.kicker--light { color: var(--accent); }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0.95rem 1.5rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+.btn .btn-arrow { transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgb(15 93 72 / 0.55); }
+.btn-gold { background: var(--accent); color: var(--primary-deep); }
+.btn-gold:hover { background: #e5b445; transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgb(217 165 46 / 0.5); }
+.btn-outline { border-color: color-mix(in srgb, var(--primary) 35%, transparent); color: var(--primary-dark); background: transparent; }
+.btn-outline:hover { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-2px); }
+.btn-light-outline { border-color: rgb(255 255 255 / 0.35); color: #fff; background: transparent; }
+.btn-light-outline:hover { border-color: #fff; background: rgb(255 255 255 / 0.1); transform: translateY(-2px); }
+.btn-sm { padding: 0.65rem 1.05rem; font-size: 0.85rem; }
+
+/* ---------- Tarjetas y superficies ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lift);
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  transition: border-color 0.25s, color 0.25s, background-color 0.25s;
+}
+.chip--active, .chip[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Formularios ---------- */
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 0.45rem;
+}
+.field-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field-input::placeholder { color: color-mix(in srgb, var(--muted) 75%, transparent); }
+.field-input:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+.field-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+.field-input[aria-invalid="true"] { border-color: var(--danger); }
+.field-error { color: var(--danger); font-size: 0.8rem; font-weight: 600; margin-top: 0.35rem; }
+
+/* Sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--primary) var(--fill, 50%), var(--border) var(--fill, 50%));
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3.5px solid var(--primary);
+  box-shadow: 0 2px 8px rgb(12 33 27 / 0.25);
+  transition: transform 0.2s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3.5px solid var(--primary);
+  box-shadow: 0 2px 8px rgb(12 33 27 / 0.25);
+}
+
+/* ---------- Animaciones firma ---------- */
+@keyframes word-up {
+  from { transform: translateY(112%); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word-rise { display: inline-block; transform: translateY(112%); animation: word-up 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-in { animation: fade-in-up 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+@keyframes breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.065); }
+}
+.img-breathe { animation: breathe 14s ease-in-out infinite alternate; will-change: transform; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.anim-float { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { display: flex; width: max-content; animation: marquee-x 36s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(31 122 61 / 0.45); }
+  60% { box-shadow: 0 0 0 7px rgb(31 122 61 / 0); }
+}
+.dot-live { animation: pulse-dot 2.2s ease-out infinite; }
+
+/* Revelado al hacer scroll (IntersectionObserver) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Textura de grano sutil para bandas oscuras */
+.noise { position: relative; isolation: isolate; }
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+.noise > * { position: relative; z-index: 1; }
+
+/* Enlace editorial con subrayado animado */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  padding-bottom: 2px;
+}
+.link-line:hover, .link-line:focus-visible { background-size: 100% 1.5px; }
+
+/* Barra de progreso de navegación */
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); z-index: 80; transform-origin: 0 50%; }
+
+/* ---------- Accesibilidad: movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .word-rise { transform: none; animation: none; opacity: 1; }
+  [data-reveal] { opacity: 1; transform: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; }
+  .img-breathe, .anim-float, .dot-live { animation: none; }
+}

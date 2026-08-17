@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# SUSTITUIR por el dominio oficial cuando esté disponible
+# Sitemap: https://www.coopsanfranciscojavier.com.do/sitemap.xml
