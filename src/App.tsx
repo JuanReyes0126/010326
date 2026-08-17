@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Component, useEffect, type ReactNode } from "react";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -25,13 +25,52 @@ function ScrollToTop() {
   return null;
 }
 
+/** Evita una pantalla en blanco ante cualquier error de renderizado */
+class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-screen items-center justify-center bg-background px-6 text-center">
+          <div>
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-primary">
+              Cooperativa San Francisco Javier
+            </p>
+            <h1 className="mt-4 font-display text-3xl font-extrabold text-inktext">
+              Algo salió mal al cargar esta página
+            </h1>
+            <p className="mx-auto mt-3 max-w-sm text-muted">
+              Recarga la página para volver al sitio. Si el problema persiste, llámanos al (829) 864-8524.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-7 rounded-lg bg-primary px-6 py-3.5 font-display text-sm font-bold text-white transition-colors hover:bg-primary-dark"
+            >
+              Recargar página
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
-    <HashRouter>
-      <ScrollToTop />
-      <div className="flex min-h-screen flex-col">
-        <Header />
-        <main id="contenido" className="flex-1">
+    <ErrorBoundary>
+      <HashRouter>
+        <ScrollToTop />
+        <div className="flex min-h-screen flex-col">
+          <Header />
+          <main id="contenido" className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/nosotros" element={<Nosotros />} />
@@ -52,7 +91,8 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
-      </div>
-    </HashRouter>
+        </div>
+      </HashRouter>
+    </ErrorBoundary>
   );
 }

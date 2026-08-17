@@ -72,6 +72,12 @@ h1, h2, h3, h4 {
   background: var(--accent);
   color: var(--primary-deep);
 }
+
+/* Si una imagen no logra cargarse, se muestra un fondo institucional
+   en lugar de un recuadro roto */
+img {
+  background-color: var(--primary-deep);
+}
 :focus-visible {
   outline: 2px solid var(--accent-dark);
   outline-offset: 3px;
