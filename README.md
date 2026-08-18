@@ -90,6 +90,27 @@ oficial, basta con actualizar esas variables y sustituir el componente
 - **Portal de socios** (`/acceso`): preparado como futura funcionalidad; sin sistema
   financiero ficticio.
 
+## Publicar en GitHub
+
+```bash
+# 1. En la carpeta del proyecto
+git init
+git add .
+git commit -m "Sitio institucional — Cooperativa San Francisco Javier, INC."
+
+# 2. Crear un repositorio vacío en github.com (sin README/LICENSE iniciales) y vincularlo
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/cooperativa-san-francisco-javier.git
+git push -u origin main
+```
+
+El repositorio incluye un flujo de **GitHub Actions** (`.github/workflows/build.yml`)
+que compila el proyecto automáticamente en cada push y verifica que nada se rompa.
+
+> **Propiedad intelectual:** todo el contenido, diseño y código de este proyecto
+> pertenecen a la Cooperativa San Francisco Javier, INC. No se incluye licencia de
+> uso público; todos los derechos quedan reservados.
+
 ## Despliegue (Vercel)
 
 1. Conectar el repositorio de GitHub en Vercel.
