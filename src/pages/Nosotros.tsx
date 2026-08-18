@@ -5,14 +5,22 @@ import { ValueCard, BoardSlot } from "../components/cards";
 import { boardMembers, images, values } from "../data/siteConfig";
 import { usePageMeta } from "../lib/utils";
 
-/** Tarjeta institucional "en preparación" (sin texto placeholder visible) */
+/** Tarjeta institucional "en preparación" (sin texto placeholder visible).
+    Diseñada para que la ausencia temporal de contenido oficial se perciba
+    como una decisión editorial, no como una página incompleta. */
 function PendingCard({ icon, title, text }: { icon: "book" | "eye"; title: string; text: string }) {
   return (
-    <div className="card relative h-full overflow-hidden rounded-xl p-7 md:p-8">
-      <span className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-primary-soft/60" aria-hidden="true" />
-      <IconTile name={icon} className="relative" />
-      <h3 className="relative mt-5 font-display text-xl font-extrabold text-inktext">{title}</h3>
-      <p className="relative mt-2.5 text-sm leading-relaxed text-muted">{text}</p>
+    <div className="card relative flex h-full flex-col overflow-hidden rounded-xl p-7 md:p-8">
+      <span className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary-soft/70" aria-hidden="true" />
+      <div className="relative flex items-center justify-between gap-3">
+        <IconTile name={icon} />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent-soft/70 px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-accent-dark">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-dark" aria-hidden="true" />
+          En preparación
+        </span>
+      </div>
+      <h3 className="relative mt-5 font-display text-xl font-extrabold tracking-tight text-inktext">{title}</h3>
+      <p className="relative mt-2.5 flex-1 text-sm leading-relaxed text-muted">{text}</p>
     </div>
   );
 }

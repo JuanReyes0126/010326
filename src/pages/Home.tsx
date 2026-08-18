@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Reveal, WordReveal } from "../components/Reveal";
 import { BtnLink, CTABand, Guilloche, PendingInfo, SectionHead, StatusPill } from "../components/shared";
 import { Icon } from "../components/Icons";
-import { SavingsCard, LoanAccessCard, ArticleCard, StepCard } from "../components/cards";
+import { SavingsCard, LoanAccessCard, ArticleCard, StepCard, LocationCard } from "../components/cards";
 import { Calculator } from "../components/Calculator";
 import { MapEmbed } from "../components/MapEmbed";
 import {
@@ -11,6 +11,7 @@ import {
   hours,
   images,
   loanProducts,
+  locations,
   memberBenefits,
   membershipSteps,
   quickAccess,
@@ -86,13 +87,22 @@ function Hero() {
               metas y construir un futuro financiero más sólido.
             </p>
           </Reveal>
-          <Reveal delay={380} className="mt-9 flex flex-wrap gap-3.5">
+          <Reveal delay={380} className="mt-9 flex flex-wrap items-center gap-3.5">
             <BtnLink to="/servicios" variant="primary" arrow>
               Conoce nuestros servicios
             </BtnLink>
             <BtnLink to="/hazte-socio" variant="outline">
               Hazte socio
             </BtnLink>
+            <Link
+              to="/sucursales"
+              className="group inline-flex items-center gap-2 text-sm font-extrabold text-primary transition-colors hover:text-primary-dark"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/30 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                <Icon name="pin" className="h-4 w-4" strokeWidth={2.2} />
+              </span>
+              Encuentra tu sucursal
+            </Link>
           </Reveal>
           <Reveal delay={500} className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
             {["Atención personalizada", "Espíritu cooperativista", "Comunidad de Santiago"].map((t) => (
@@ -292,6 +302,40 @@ function QuickAccess() {
               </Reveal>
             )
           )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Sucursales (banda destacada) ---------- */
+function SucursalesPreview() {
+  return (
+    <section className="border-y border-line bg-surface py-20 md:py-24" aria-labelledby="sucursales-titulo">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHead
+            kicker="Nuestras sucursales"
+            title={
+              <span id="sucursales-titulo">
+                Cada vez <span className="italic text-primary">más cerca de ti</span>
+              </span>
+            }
+            desc="Estamos en tres puntos de la región: nuestra Sede Principal en Gurabo y las sucursales de Pedro García y Maimón."
+          />
+          <Reveal delay={150}>
+            <BtnLink to="/sucursales" variant="primary" arrow>
+              Encuentra tu sucursal
+            </BtnLink>
+          </Reveal>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {locations.map((loc, i) => (
+            <Reveal key={loc.id} delay={i * 110}>
+              <LocationCard location={loc} />
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -668,6 +712,7 @@ export function Home() {
       <InfoStrip />
       <Marquee />
       <QuickAccess />
+      <SucursalesPreview />
       <SavingsPreview />
       <LoansBand />
       <CalculatorSection />

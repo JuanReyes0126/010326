@@ -3,11 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Cooperativa San Francisco Javier, INC." />
+
     <title>Cooperativa San Francisco Javier | Santiago, República Dominicana</title>
     <meta
       name="description"
-      content="Cooperativa San Francisco Javier, INC. en Santiago de los Caballeros. Conoce nuestros servicios, opciones de ahorro, financiamiento y atención a socios."
+      content="Cooperativa de ahorro y crédito en Santiago de los Caballeros, República Dominicana. Sede principal en Gurabo y sucursales en Pedro García y Maimón. Ahorro, financiamiento y atención cercana a nuestros socios."
     />
+
+    <!-- Geo / SEO local -->
+    <meta name="geo.region" content="DO-25" />
+    <meta name="geo.placename" content="Santiago de los Caballeros, Gurabo" />
+    <meta name="geo.position" content="19.4530;-70.6530" />
+    <meta name="ICBM" content="19.4530, -70.6530" />
+
     <!-- SUSTITUIR por el dominio oficial cuando esté disponible -->
     <link rel="canonical" href="https://www.coopsanfranciscojavier.com.do/" />
     <meta name="theme-color" content="#0F5D48" />
@@ -19,19 +29,22 @@
     <meta property="og:title" content="Cooperativa San Francisco Javier | Santiago, República Dominicana" />
     <meta
       property="og:description"
-      content="Cooperativa de ahorro y crédito en Santiago de los Caballeros. Ahorro, financiamiento, educación financiera y atención cercana a nuestros socios."
+      content="Cooperativa de ahorro y crédito en Santiago de los Caballeros. Sede en Gurabo y sucursales en Pedro García y Maimón. Ahorro, financiamiento y atención cercana."
     />
     <meta property="og:locale" content="es_DO" />
     <!-- SUSTITUIR por el dominio oficial cuando esté disponible -->
     <meta property="og:url" content="https://www.coopsanfranciscojavier.com.do/" />
+    <meta property="og:image" content="https://image.qwenlm.ai/generated-images/6ff5f9a0-60e8-477a-b9f9-32a0968dadab/_result.png" />
+    <meta property="og:image:alt" content="Monumento a los Héroes de la Restauración, Santiago de los Caballeros" />
 
     <!-- Twitter card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cooperativa San Francisco Javier | Santiago, R.D." />
     <meta
       name="twitter:description"
       content="Cooperativa de ahorro y crédito en Santiago de los Caballeros. Ahorro, financiamiento y atención cercana a nuestros socios."
     />
+    <meta name="twitter:image" content="https://image.qwenlm.ai/generated-images/6ff5f9a0-60e8-477a-b9f9-32a0968dadab/_result.png" />
 
     <!-- Tipografías: Archivo (títulos) + Manrope (cuerpo) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,14 +54,17 @@
       rel="stylesheet"
     />
 
-    <!-- Datos estructurados: SOLO información institucional confirmada -->
+    <!-- Datos estructurados: SOLO información institucional confirmada.
+         Sede Gurabo con coordenadas aproximadas (PENDING confirmación exacta).
+         Pedro García y Maimón sin coordenadas (no confirmadas). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": ["FinancialService", "Organization"],
+        "@id": "https://www.coopsanfranciscojavier.com.do/#org",
         "name": "Cooperativa San Francisco Javier, INC.",
         "alternateName": "Cooperativa San Francisco Javier",
-        "description": "Cooperativa de ahorro y crédito en Santiago de los Caballeros, República Dominicana.",
+        "description": "Cooperativa de ahorro y crédito en Santiago de los Caballeros, República Dominicana, con sede principal en Gurabo y sucursales en Pedro García y Maimón.",
         "telephone": "+1-829-864-8524",
         "address": {
           "@type": "PostalAddress",
@@ -57,7 +73,14 @@
           "addressRegion": "Santiago",
           "addressCountry": "DO"
         },
-        "areaServed": "Santiago de los Caballeros, República Dominicana",
+        "geo": { "@type": "GeoCoordinates", "latitude": 19.453, "longitude": -70.653 },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Carretera+Luper%C3%B3n+esquina+Calle+Olivo+Los+Cerros+de+Gurabo+Santiago+Rep%C3%BAblica+Dominicana",
+        "areaServed": [
+          "Santiago de los Caballeros",
+          "Gurabo",
+          "Pedro García",
+          "Maimón"
+        ],
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -70,6 +93,40 @@
             "dayOfWeek": "Saturday",
             "opens": "08:00",
             "closes": "12:00"
+          }
+        ],
+        "location": [
+          {
+            "@type": "FinancialService",
+            "name": "Cooperativa San Francisco Javier — Sede Principal Gurabo",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Carretera Luperón esquina Calle Olivo, frente a Trébol II, Los Cerros de Gurabo",
+              "addressLocality": "Santiago de los Caballeros",
+              "addressRegion": "Santiago",
+              "addressCountry": "DO"
+            },
+            "geo": { "@type": "GeoCoordinates", "latitude": 19.453, "longitude": -70.653 },
+            "telephone": "+1-829-864-8524"
+          },
+          {
+            "@type": "FinancialService",
+            "name": "Cooperativa San Francisco Javier — Sucursal Pedro García",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Pedro García",
+              "addressRegion": "Santiago",
+              "addressCountry": "DO"
+            }
+          },
+          {
+            "@type": "FinancialService",
+            "name": "Cooperativa San Francisco Javier — Sucursal Maimón",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Maimón",
+              "addressCountry": "DO"
+            }
           }
         ]
       }

@@ -1,21 +1,37 @@
-import { Component, useEffect, type ReactNode } from "react";
+import { Component, Suspense, lazy, useEffect, type ReactNode } from "react";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
-import { Nosotros } from "./pages/Nosotros";
-import { Ahorros } from "./pages/Ahorros";
-import { Prestamos } from "./pages/Prestamos";
-import { Servicios } from "./pages/Servicios";
-import { Calculadoras } from "./pages/Calculadoras";
-import { Educacion, Articulo } from "./pages/Educacion";
-import { Noticias } from "./pages/Noticias";
-import { Contacto } from "./pages/Contacto";
-import { Sucursales } from "./pages/Sucursales";
-import { HazteSocio } from "./pages/HazteSocio";
-import { Acceso } from "./pages/Acceso";
-import { Legal } from "./pages/Legal";
-import { NotFound } from "./pages/NotFound";
+
+/* Code splitting: cada página se carga bajo demanda (salvo Home,
+   que se mantiene eager para no retrasar el LCP del inicio). */
+const Nosotros = lazy(() => import("./pages/Nosotros").then((m) => ({ default: m.Nosotros })));
+const Ahorros = lazy(() => import("./pages/Ahorros").then((m) => ({ default: m.Ahorros })));
+const Prestamos = lazy(() => import("./pages/Prestamos").then((m) => ({ default: m.Prestamos })));
+const Servicios = lazy(() => import("./pages/Servicios").then((m) => ({ default: m.Servicios })));
+const Calculadoras = lazy(() => import("./pages/Calculadoras").then((m) => ({ default: m.Calculadoras })));
+const Educacion = lazy(() => import("./pages/Educacion").then((m) => ({ default: m.Educacion })));
+const Articulo = lazy(() => import("./pages/Educacion").then((m) => ({ default: m.Articulo })));
+const Noticias = lazy(() => import("./pages/Noticias").then((m) => ({ default: m.Noticias })));
+const Contacto = lazy(() => import("./pages/Contacto").then((m) => ({ default: m.Contacto })));
+const Sucursales = lazy(() => import("./pages/Sucursales").then((m) => ({ default: m.Sucursales })));
+const HazteSocio = lazy(() => import("./pages/HazteSocio").then((m) => ({ default: m.HazteSocio })));
+const Acceso = lazy(() => import("./pages/Acceso").then((m) => ({ default: m.Acceso })));
+const Legal = lazy(() => import("./pages/Legal").then((m) => ({ default: m.Legal })));
+const NotFound = lazy(() => import("./pages/NotFound").then((m) => ({ default: m.NotFound })));
+
+/** Fallback mínimo mientras se carga una página */
+function PageLoader() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="flex flex-col items-center gap-4">
+        <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-primary/20 border-t-primary" aria-hidden="true" />
+        <span className="text-sm font-semibold text-muted">Cargando…</span>
+      </div>
+    </div>
+  );
+}
 
 /** Vuelve al inicio de la página en cada navegación */
 function ScrollToTop() {
@@ -72,6 +88,7 @@ export default function App() {
         <div className="flex min-h-screen flex-col">
           <Header />
           <main id="contenido" className="flex-1">
+          <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/nosotros" element={<Nosotros />} />
@@ -91,6 +108,7 @@ export default function App() {
             <Route path="/legal" element={<Legal kind="legal" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </main>
         <Footer />
         </div>
