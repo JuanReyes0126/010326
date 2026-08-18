@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Reveal } from "../components/Reveal";
 import { PageHero, SectionHead, StatusPill } from "../components/shared";
 import { Icon } from "../components/Icons";
@@ -22,7 +23,7 @@ export function Contacto() {
             Hablemos: <span className="italic text-accent">estamos para servirte</span>
           </>
         }
-        desc="Escríbenos, llámanos o visítanos en nuestra oficina de Los Cerros de Gurabo. Respondemos con la rapidez y la cercanía que nos caracterizan."
+        desc="Escríbenos, llámanos o visítanos en cualquiera de nuestras tres ubicaciones: Sede Principal en Gurabo, Pedro García y Maimón. Respondemos con la rapidez y la cercanía que nos caracterizan."
       />
 
       <section className="py-16 md:py-24" aria-label="Formulario y datos de contacto">
@@ -36,6 +37,10 @@ export function Contacto() {
             <Reveal delay={100}>
               <div className="card rounded-xl p-7">
                 <h2 className="font-display text-lg font-extrabold text-inktext">{site.name}</h2>
+                <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-primary-deep">
+                  <Icon name="pin" className="h-3 w-3" strokeWidth={2.4} />
+                  Sede Principal · Gurabo
+                </p>
                 <address className="mt-4 space-y-4 not-italic">
                   <p className="flex items-start gap-3 text-sm font-semibold leading-relaxed text-inktext">
                     <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-primary-soft/70 text-primary">
@@ -71,6 +76,13 @@ export function Contacto() {
                     Obtener direcciones
                   </a>
                 </div>
+                <Link
+                  to="/sucursales"
+                  className="link-line mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold text-primary"
+                >
+                  Ver nuestras 3 sucursales
+                  <Icon name="arrow" className="h-4 w-4" strokeWidth={2.2} />
+                </Link>
                 {/* WhatsApp: se habilitará con el número oficial */}
                 <div className="mt-6 flex items-center justify-between gap-4 rounded-lg border border-dashed border-line bg-background/70 px-4 py-3.5">
                   <p className="flex items-center gap-2.5 text-[13px] font-bold text-muted">
@@ -123,9 +135,9 @@ export function Contacto() {
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead
-              kicker="Ubicación"
+              kicker="Ubicación · Sede Principal"
               title="Encuéntranos en Gurabo"
-              desc="Carretera Luperón esquina Calle Olivo, frente a Trébol II, Los Cerros de Gurabo, Santiago de los Caballeros."
+              desc="Carretera Luperón esquina Calle Olivo, frente a Trébol II, Los Cerros de Gurabo. También estamos en Pedro García y Maimón."
             />
             <Reveal delay={120}>
               <a

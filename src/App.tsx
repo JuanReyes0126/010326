@@ -11,6 +11,7 @@ import { Calculadoras } from "./pages/Calculadoras";
 import { Educacion, Articulo } from "./pages/Educacion";
 import { Noticias } from "./pages/Noticias";
 import { Contacto } from "./pages/Contacto";
+import { Sucursales } from "./pages/Sucursales";
 import { HazteSocio } from "./pages/HazteSocio";
 import { Acceso } from "./pages/Acceso";
 import { Legal } from "./pages/Legal";
@@ -83,6 +84,7 @@ export default function App() {
             <Route path="/noticias" element={<Noticias />} />
             <Route path="/hazte-socio" element={<HazteSocio />} />
             <Route path="/acceso" element={<Acceso />} />
+            <Route path="/sucursales" element={<Sucursales />} />
             <Route path="/contacto" element={<Contacto />} />
             <Route path="/privacidad" element={<Legal kind="privacidad" />} />
             <Route path="/terminos" element={<Legal kind="terminos" />} />

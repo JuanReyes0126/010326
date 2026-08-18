@@ -170,10 +170,10 @@ function InfoStrip() {
   const items: { icon: "pin" | "phone" | "clock" | "users"; label: string; value: string; href: string; cta: string }[] = [
     {
       icon: "pin",
-      label: "Nuestra sede",
-      value: "Carretera Luperón esq. Calle Olivo, Los Cerros de Gurabo",
-      href: contactInfo.directionsUrl,
-      cta: "Ver mapa",
+      label: "Nuestras sucursales",
+      value: "Gurabo (Sede Principal), Pedro García y Maimón",
+      href: "/sucursales",
+      cta: "Ver ubicaciones",
     },
     {
       icon: "phone",
@@ -578,12 +578,16 @@ function LocationSection() {
       <div className="wrap grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch">
         <div className="flex flex-col">
           <SectionHead
-            kicker="Visítanos"
-            title={<span id="ubicacion-titulo">Estamos en el corazón de Gurabo</span>}
-            desc="Te esperamos en nuestra oficina de Santiago de los Caballeros, con la atención cercana que nos distingue."
+            kicker="Encuéntranos"
+            title={<span id="ubicacion-titulo">Tres ubicaciones, una misma cercanía</span>}
+            desc="Visítanos en nuestra Sede Principal en Gurabo o en nuestras sucursales de Pedro García y Maimón."
           />
           <Reveal delay={150} className="mt-9 flex-1">
             <div className="card h-full rounded-xl p-7">
+              <p className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-primary-deep">
+                <Icon name="pin" className="h-3 w-3" strokeWidth={2.4} />
+                Sede Principal · Gurabo
+              </p>
               <address className="not-italic">
                 <p className="flex items-start gap-3 text-sm font-semibold leading-relaxed text-inktext">
                   <Icon name="pin" className="mt-0.5 h-5 w-5 flex-none text-primary" />
@@ -616,6 +620,13 @@ function LocationSection() {
                     Obtener direcciones
                   </a>
                 </div>
+                <Link
+                  to="/sucursales"
+                  className="link-line mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold text-primary"
+                >
+                  Conoce nuestras 3 sucursales
+                  <Icon name="arrow" className="h-4 w-4" strokeWidth={2.2} />
+                </Link>
               </div>
               <div className="mt-6 border-t border-line pt-6">
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-muted">Horarios de atención</p>

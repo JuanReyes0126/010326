@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Icon } from "./Icons";
 import { IconTile, PendingInfo } from "./shared";
 import type { Article } from "../data/articles";
-import type { IconName, LoanProduct, SavingsProduct } from "../data/siteConfig";
+import type { IconName, LoanProduct, Location, SavingsProduct } from "../data/siteConfig";
 import { cx } from "../lib/utils";
 
 /* ---------- Tarjeta de producto de ahorro ---------- */
@@ -206,5 +206,114 @@ export function BoardSlot() {
         La composición oficial de nuestros órganos directivos será publicada en este espacio.
       </p>
     </div>
+  );
+}
+
+/* ---------- Tarjeta de ubicación / sucursal ---------- */
+export function LocationCard({ location, className }: { location: Location; className?: string }) {
+  const isSede = location.id === "gurabo";
+
+  return (
+    <article
+      className={cx(
+        "relative flex flex-col overflow-hidden rounded-xl p-6 transition-all duration-300 md:p-7",
+        isSede
+          ? "noise bg-ink text-white shadow-[var(--shadow-lift)] hover:-translate-y-1.5"
+          : "card card-hover",
+        className
+      )}
+    >
+      {/* Encabezado: badge de tipo + etiqueta "Nueva" */}
+      <div className="flex items-start justify-between gap-3">
+        <span
+          className={cx(
+            "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.12em]",
+            isSede && "bg-accent text-primary-deep",
+            !isSede && location.isNew && "border border-accent/50 bg-accent-soft/70 text-accent-dark",
+            !isSede && !location.isNew && "border border-line bg-primary-soft/60 text-primary-dark"
+          )}
+        >
+          <Icon name="pin" className="h-3.5 w-3.5" strokeWidth={2.2} />
+          {location.badge}
+        </span>
+
+        {location.isNew && (
+          <span className="relative flex items-center rounded-full border border-primary/30 bg-primary px-3 py-1 text-[11px] font-black uppercase tracking-[0.12em] text-white">
+            <span className="absolute -left-1 -top-1 flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
+            </span>
+            Nueva
+          </span>
+        )}
+      </div>
+
+      {/* Nombre */}
+      <h3
+        className={cx(
+          "mt-5 font-display text-xl font-extrabold tracking-tight",
+          isSede ? "text-white" : "text-inktext"
+        )}
+      >
+        {location.fullName}
+      </h3>
+
+      {/* Dirección */}
+      <address
+        className={cx(
+          "mt-3 flex-1 text-sm leading-relaxed not-italic",
+          isSede ? "text-white/65" : "text-muted"
+        )}
+      >
+        {location.addressLines.map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
+      </address>
+
+      {/* Extra (p. ej. inauguración) */}
+      {location.extra && (
+        <p
+          className={cx(
+            "mt-3 inline-flex items-center gap-2 text-[13px] font-bold",
+            isSede ? "text-accent" : "text-primary"
+          )}
+        >
+          <Icon name="calendar" className="h-4 w-4" strokeWidth={2} />
+          {location.extra}
+        </p>
+      )}
+
+      {/* Teléfono (solo cuando está confirmado) */}
+      {location.phoneDisplay && location.phoneHref && (
+        <a
+          href={location.phoneHref}
+          className={cx(
+            "mt-3 inline-flex items-center gap-2 text-sm font-bold transition-colors",
+            isSede ? "text-white hover:text-accent" : "text-inktext hover:text-primary"
+          )}
+        >
+          <Icon name="phone" className="h-4 w-4" strokeWidth={2} />
+          {location.phoneDisplay}
+        </a>
+      )}
+
+      {/* Cómo llegar */}
+      <a
+        href={location.directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Cómo llegar a ${location.fullName} (abre Google Maps)`}
+        className={cx(
+          "btn mt-6 w-full",
+          isSede ? "btn-gold" : "btn-outline"
+        )}
+      >
+        <Icon name="directions" className="h-4.5 w-4.5" strokeWidth={2} />
+        Cómo llegar
+        <Icon name="arrowUpRight" className="h-3.5 w-3.5" strokeWidth={2.4} />
+      </a>
+    </article>
   );
 }

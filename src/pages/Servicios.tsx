@@ -97,8 +97,8 @@ export function Servicios() {
                     Nuestro mejor servicio es atenderte bien
                   </h2>
                   <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/65 md:text-base">
-                    Llámanos, escríbenos o visítanos en Los Cerros de Gurabo. Cada consulta es
-                    atendida por personas reales que conocen tu nombre.
+                    Llámanos, escríbenos o visítanos en cualquiera de nuestras tres sucursales.
+                    Cada consulta es atendida por personas reales que conocen tu nombre.
                   </p>
                   <div className="mt-7 flex flex-wrap gap-3.5">
                     <a href={contactInfo.phoneHref} className="btn btn-gold">

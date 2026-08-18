@@ -28,7 +28,7 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "Contacto", to: "/contacto" },
       { label: "Preguntas frecuentes", to: "/hazte-socio" },
-      { label: "Ubicación", to: "/contacto" },
+      { label: "Sucursales", to: "/sucursales" },
       { label: "Horarios", to: "/contacto" },
     ],
   },
@@ -77,11 +77,22 @@ export function Footer() {
               <StatusPill light />
             </div>
             <address className="mt-6 text-sm not-italic leading-relaxed text-white/55">
+              <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.16em] text-accent">
+                Sede Principal · Gurabo
+              </span>
               {contactInfo.addressLines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
+              <Link
+                to="/sucursales"
+                className="mt-3 inline-flex items-center gap-1.5 font-bold text-white/75 transition-colors hover:text-accent"
+              >
+                <Icon name="pin" className="h-4 w-4" />
+                Sucursales: Pedro García · Maimón
+                <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2.4} />
+              </Link>
             </address>
           </div>
 

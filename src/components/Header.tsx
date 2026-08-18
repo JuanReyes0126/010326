@@ -91,7 +91,7 @@ export function Header() {
             </Link>
 
             <nav aria-label="Navegación principal" className="hidden lg:block">
-              <ul className="flex items-center gap-1 xl:gap-2">
+              <ul className="flex items-center gap-0.5 xl:gap-1 2xl:gap-2">
                 {navigation.map((item) => (
                   <li key={item.to}>
                     <NavLink
@@ -99,18 +99,18 @@ export function Header() {
                       end={item.to === "/"}
                       className={({ isActive }) =>
                         cx(
-                          "group relative rounded-md px-2.5 py-2 text-[13px] font-bold transition-colors xl:px-3 xl:text-sm",
+                          "group relative whitespace-nowrap rounded-md px-1.5 py-2 text-xs font-bold transition-colors xl:px-2 xl:text-[13px] 2xl:px-2.5 2xl:text-sm",
                           isActive ? "text-primary" : "text-inktext/80 hover:text-primary"
                         )
                       }
                     >
                       {({ isActive }) => (
                         <>
-                          <span className="xl:hidden">{("short" in item && item.short) || item.label}</span>
-                          <span className="hidden xl:inline">{item.label}</span>
+                          <span className="2xl:hidden">{item.short || item.label}</span>
+                          <span className="hidden 2xl:inline">{item.label}</span>
                           <span
                             className={cx(
-                              "absolute inset-x-2.5 -bottom-px h-0.5 origin-left rounded-full bg-accent transition-transform duration-300",
+                              "absolute inset-x-1.5 -bottom-px h-0.5 origin-left rounded-full bg-accent transition-transform duration-300 xl:inset-x-2 2xl:inset-x-2.5",
                               isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                             )}
                             aria-hidden="true"
@@ -124,7 +124,7 @@ export function Header() {
             </nav>
 
             <div className="hidden items-center gap-2.5 md:flex">
-              <Link to="/acceso" className="btn btn-outline btn-sm">
+              <Link to="/acceso" className="btn btn-outline btn-sm hidden 2xl:inline-flex">
                 <Icon name="lock" className="h-4 w-4" strokeWidth={2} />
                 Acceso a socios
               </Link>

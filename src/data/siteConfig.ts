@@ -90,15 +90,97 @@ export const hours: DayHours[] = [
 ];
 
 /* ---------- Navegación ---------- */
-export const navigation = [
+/* ============================================================
+   UBICACIONES
+   ------------------------------------------------------------
+   Sede Principal: Gurabo (dirección, teléfono y coordenadas
+   verificados). Sucursales: Pedro García (inaugurada en
+   noviembre de 2024) y Maimón (nueva sucursal).
+   IMPORTANTE: no agregar teléfonos, direcciones exactas ni
+   coordenadas de las sucursales hasta que sean confirmados.
+   ============================================================ */
+
+export type LocationBadgeTone = "primary" | "neutral" | "gold";
+
+export interface Location {
+  id: string;
+  name: string;
+  fullName: string;
+  badge: string;
+  badgeTone: LocationBadgeTone;
+  /** Dato adicional, p. ej. fecha de inauguración */
+  extra?: string;
+  /** Marca la etiqueta elegante "Nueva" */
+  isNew?: boolean;
+  addressLines: string[];
+  phoneDisplay: string | null;
+  phoneHref: string | null;
+  directionsUrl: string;
+  /** Solo para ubicaciones con coordenadas verificadas */
+  mapEmbedUrl: string | null;
+}
+
+export const locations: Location[] = [
+  {
+    id: "gurabo",
+    name: "Gurabo",
+    fullName: "Sede Principal — Gurabo",
+    badge: "Sede Principal",
+    badgeTone: "primary",
+    addressLines: contactInfo.addressLines,
+    phoneDisplay: contactInfo.phoneDisplay,
+    phoneHref: contactInfo.phoneHref,
+    directionsUrl: contactInfo.directionsUrl,
+    mapEmbedUrl: contactInfo.mapEmbedUrl,
+  },
+  {
+    id: "pedro-garcia",
+    name: "Pedro García",
+    fullName: "Sucursal Pedro García",
+    badge: "Sucursal",
+    badgeTone: "neutral",
+    extra: "Inaugurada en noviembre de 2024",
+    addressLines: ["Distrito Municipal Pedro García", "Santiago, República Dominicana"],
+    phoneDisplay: null,
+    phoneHref: null,
+    directionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent("Pedro García, Santiago, República Dominicana"),
+    mapEmbedUrl: null,
+  },
+  {
+    id: "maimon",
+    name: "Maimón",
+    fullName: "Sucursal Maimón",
+    badge: "Nueva",
+    badgeTone: "gold",
+    isNew: true,
+    addressLines: ["Maimón, República Dominicana"],
+    phoneDisplay: null,
+    phoneHref: null,
+    directionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent("Maimón, República Dominicana"),
+    mapEmbedUrl: null,
+  },
+];
+
+export interface NavItem {
+  label: string;
+  to: string;
+  short?: string;
+}
+
+export const navigation: NavItem[] = [
   { label: "Inicio", to: "/" },
   { label: "Nosotros", to: "/nosotros" },
   { label: "Ahorros", to: "/ahorros" },
   { label: "Préstamos", to: "/prestamos" },
   { label: "Servicios", to: "/servicios" },
-  { label: "Calculadoras", to: "/calculadoras" },
+  { label: "Calculadoras", to: "/calculadoras", short: "Calcula" },
   { label: "Educación Financiera", to: "/educacion-financiera", short: "Educación" },
   { label: "Noticias", to: "/noticias" },
+  { label: "Sucursales", to: "/sucursales", short: "Sucursal" },
   { label: "Contacto", to: "/contacto" },
 ];
 
@@ -130,7 +212,7 @@ export const quickAccess: {
   { icon: "users", title: "Hazte socio", text: "Conoce los beneficios y el proceso de afiliación.", to: "/hazte-socio" },
   { icon: "calculator", title: "Calculadora de préstamos", text: "Estima tu cuota mensual en segundos.", to: "/calculadoras" },
   { icon: "phone", title: "Contáctanos", text: "Habla con nuestro equipo de atención.", to: "/contacto" },
-  { icon: "pin", title: "Visítanos", text: "Te esperamos en Los Cerros de Gurabo, Santiago.", to: "/contacto" },
+  { icon: "pin", title: "Nuestras sucursales", text: "Gurabo (Sede Principal), Pedro García y Maimón.", to: "/sucursales" },
 ];
 
 /* ---------- Productos de ahorro ----------

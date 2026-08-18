@@ -148,7 +148,7 @@ export function Guilloche({ className }: { className?: string }) {
 /* ---------- Banda CTA institucional ---------- */
 export function CTABand({
   title = "Tu futuro financiero comienza con una decisión.",
-  text = "Acércate a nuestra oficina en Los Cerros de Gurabo o llámanos: estaremos encantados de orientarte.",
+  text = "Acércate a cualquiera de nuestras sucursales —Gurabo, Pedro García o Maimón— o llámanos: estaremos encantados de orientarte.",
 }: {
   title?: string;
   text?: string;

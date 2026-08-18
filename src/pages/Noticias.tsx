@@ -121,7 +121,7 @@ export function Noticias() {
 
       <CTABand
         title="Mientras tanto, hablemos directamente."
-        text="La mejor noticia siempre será verte en nuestra oficina de Los Cerros de Gurabo."
+        text="La mejor noticia siempre será verte en cualquiera de nuestras sucursales: Gurabo, Pedro García o Maimón."
       />
     </>
   );
