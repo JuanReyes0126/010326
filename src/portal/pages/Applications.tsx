@@ -107,6 +107,7 @@ export function NewApplication() {
   const [files, setFiles] = useState<{ name: string; sizeKb: number }[]>([]);
   const [fileError, setFileError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const products = useMemo(() => loanProducts, []);
   const selectedProduct = products.find((p) => p.name === product);
@@ -142,13 +143,48 @@ export function NewApplication() {
   };
 
   const submit = () => {
-    const id = `SOL-${new Date().getFullYear()}-${String(Math.floor(10000 + Math.random() * 89999))}`;
-    addAudit("Creación de solicitud", `${id} — ${product}`);
-    setSubmitted(id);
-    toast("Solicitud enviada correctamente (demo)");
+    if (submitting) return;
+    setSubmitting(true);
+    // Simula el procesamiento del backend (validación, adjuntos, registro)
+    window.setTimeout(() => {
+      const id = `SOL-${new Date().getFullYear()}-${String(Math.floor(10000 + Math.random() * 89999))}`;
+      addAudit("Creación de solicitud", `${id} — ${product}`);
+      setSubmitting(false);
+      setSubmitted(id);
+      toast("Solicitud enviada correctamente (demo)");
+    }, 1700);
   };
 
   const steps = ["Tipo", "Monto", "Plazo", "Información", "Documentos", "Revisión", "Confirmación"];
+
+  if (submitting) {
+    return (
+      <div className="anim-in mx-auto max-w-xl space-y-6 text-center" style={{ animationDuration: "0.4s" }}>
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-primary">
+          <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-primary/25 border-t-primary" aria-hidden="true" />
+        </span>
+        <div>
+          <h1 className="font-display text-2xl font-extrabold text-inktext">Enviando tu solicitud</h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Estamos registrando tu solicitud y generando tu número de seguimiento. Toma solo un momento.
+          </p>
+        </div>
+        <div className="space-y-3 rounded-xl border border-line bg-surface p-5 text-left shadow-[var(--shadow-card)]">
+          {["Validando los datos de la solicitud", "Adjuntando tu documentación", "Registrando la solicitud en el sistema"].map((t, i) => (
+            <p key={t} className="flex items-center gap-3 text-[13px] font-semibold text-muted" style={{ animation: `fade-in-up 0.5s ${0.25 + i * 0.45}s both` }}>
+              <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-primary-soft text-primary">
+                <Icon name="check" className="h-3 w-3" strokeWidth={3} />
+              </span>
+              {t}
+            </p>
+          ))}
+        </div>
+        <p className="text-[12px] font-semibold text-muted" role="status">
+          No cierres esta ventana…
+        </p>
+      </div>
+    );
+  }
 
   if (submitted) {
     return (
@@ -395,9 +431,18 @@ export function NewApplication() {
               <Icon name="arrow" className="h-4 w-4" strokeWidth={2.2} />
             </button>
           ) : (
-            <button type="button" onClick={submit} className="btn btn-gold">
-              <Icon name="check" className="h-4.5 w-4.5" strokeWidth={2.4} />
-              Enviar solicitud
+            <button type="button" onClick={submit} disabled={submitting} className={cx("btn btn-gold", submitting && "pointer-events-none opacity-70")}>
+              {submitting ? (
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-deep/30 border-t-primary-deep" aria-hidden="true" />
+                  Enviando…
+                </>
+              ) : (
+                <>
+                  <Icon name="check" className="h-4.5 w-4.5" strokeWidth={2.4} />
+                  Enviar solicitud
+                </>
+              )}
             </button>
           )}
         </div>

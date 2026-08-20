@@ -50,8 +50,16 @@ function NavItem({ to, label, icon, end, onNavigate, dark = false }: { to: strin
   );
 }
 
+function greeting(): string {
+  const h = new Date().getHours();
+  if (h < 6) return "Buenas noches";
+  if (h < 12) return "Buenos días";
+  if (h < 19) return "Buenas tardes";
+  return "Buenas noches";
+}
+
 export function PortalShell({ children }: { children: ReactNode }) {
-  const { member, logout } = usePortalAuth();
+  const { member, logout, idleSecondsLeft, extendSession } = usePortalAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
@@ -114,7 +122,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
               <Logo compact />
             </div>
             <p className="hidden text-[13px] font-bold text-muted lg:block">
-              Buenos días — <span className="text-inktext">{member?.fullName.split(" ")[0]}</span> · Socio {member ? maskMemberNo(member.memberNo) : ""}
+              {greeting()} — <span className="text-inktext">{member?.fullName.split(" ")[0]}</span> · Socio {member ? maskMemberNo(member.memberNo) : ""}
             </p>
             <div className="flex items-center gap-2.5">
               <button
@@ -221,6 +229,41 @@ export function PortalShell({ children }: { children: ReactNode }) {
           <button type="button" onClick={() => doLogout()} className="btn btn-primary flex-1 !bg-danger hover:!bg-[#9a2f27]">
             Cerrar sesión
           </button>
+        </div>
+      </Modal>
+
+      {/* Aviso de inactividad: decisión explícita, sin cierres silenciosos */}
+      <Modal open={idleSecondsLeft !== null} onClose={extendSession} title="¿Sigues ahí?" lockClose>
+        <div className="text-center">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-warning/12 text-warning">
+            <Icon name="clock" className="h-7 w-7" />
+          </span>
+          <p
+            className="mt-4 font-display text-5xl font-black tabular-nums tracking-tight text-inktext"
+            aria-live="polite"
+          >
+            {idleSecondsLeft}
+            <span className="ml-1 text-lg font-extrabold text-muted">s</span>
+          </p>
+          <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted">
+            Por tu seguridad, tu sesión expira por inactividad. Si sigues aquí, mantén tu sesión activa.
+          </p>
+          {/* Barra que se agota con los segundos restantes */}
+          <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-line/80" aria-hidden="true">
+            <div
+              className="h-full rounded-full bg-warning transition-[width] duration-1000 ease-linear"
+              style={{ width: `${((idleSecondsLeft ?? 0) / 60) * 100}%` }}
+            />
+          </div>
+          <div className="mt-6 flex gap-3">
+            <button type="button" onClick={() => doLogout("Cierre por inactividad (elección del socio)")} className="btn btn-outline flex-1">
+              Cerrar sesión
+            </button>
+            <button type="button" onClick={extendSession} className="btn btn-primary flex-1" autoFocus>
+              <Icon name="check" className="h-4.5 w-4.5" strokeWidth={2.4} />
+              Mantener sesión activa
+            </button>
+          </div>
         </div>
       </Modal>
     </div>

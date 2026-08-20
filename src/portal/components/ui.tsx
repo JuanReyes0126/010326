@@ -134,39 +134,83 @@ export function ProgressBar({ paid, total, label }: { paid: number; total: numbe
   );
 }
 
-/* ---------- Modal accesible ---------- */
+/* ---------- Modal accesible (focus trap + Escape + retorno de foco) ---------- */
+const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function Modal({
   open,
   onClose,
   title,
   children,
   wide = false,
+  /** Si es true, no se cierra con Escape ni clic en el fondo (decisiones obligatorias) */
+  lockClose = false,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   children: ReactNode;
   wide?: boolean;
+  lockClose?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    ref.current?.querySelector<HTMLElement>("input, button, select, textarea")?.focus();
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+    const dialog = ref.current;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+
+    const focusables = () => (dialog ? Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)) : []);
+    // Enfoca el control marcado con autoFocus si existe; si no, el primer control
+    // (o el propio diálogo si no hay controles)
+    const preferred = dialog?.querySelector<HTMLElement>("[autofocus]");
+    (preferred ?? focusables()[0] ?? dialog)?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (!lockClose) {
+          e.preventDefault();
+          onClose();
+        }
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const nodes = focusables();
+      if (nodes.length === 0) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      const active = document.activeElement;
+      // Atrapa el foco dentro del diálogo (WCAG 2.4.3 / 2.1.2)
+      if (e.shiftKey && (active === first || active === dialog)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-  }, [open, onClose]);
+
+    document.addEventListener("keydown", onKey, true);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey, true);
+      document.body.style.overflow = "";
+      previouslyFocused?.focus(); // devuelve el foco al elemento que abrió el modal
+    };
+  }, [open, onClose, lockClose]);
 
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[110] flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <button type="button" aria-label="Cerrar ventana" className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={onClose} tabIndex={-1} />
+      <button
+        type="button"
+        aria-label="Cerrar ventana"
+        className="absolute inset-0 cursor-default bg-ink/60 backdrop-blur-sm"
+        onClick={lockClose ? undefined : onClose}
+        tabIndex={-1}
+      />
       <div
         ref={ref}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -178,9 +222,11 @@ export function Modal({
       >
         <div className="sticky top-0 flex items-center justify-between gap-4 border-b border-line bg-surface px-6 py-4">
           <h2 className="font-display text-lg font-extrabold text-inktext">{title}</h2>
-          <button type="button" onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-danger hover:text-danger" aria-label="Cerrar">
-            <Icon name="close" className="h-4.5 w-4.5" strokeWidth={2.2} />
-          </button>
+          {!lockClose && (
+            <button type="button" onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-danger hover:text-danger" aria-label="Cerrar">
+              <Icon name="close" className="h-4.5 w-4.5" strokeWidth={2.2} />
+            </button>
+          )}
         </div>
         <div className="px-6 py-5">{children}</div>
       </div>

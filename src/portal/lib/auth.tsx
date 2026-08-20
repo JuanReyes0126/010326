@@ -23,6 +23,7 @@ import type { AuditEntry, Member } from "../types";
 
 const SESSION_KEY = "sfj.portal.session";
 const IDLE_LIMIT_MS = 15 * 60 * 1000; // 15 min de inactividad (demo)
+const WARN_WINDOW_MS = 60 * 1000; // avisa 60 s antes de expirar
 const SESSION_TTL_MS = 30 * 60 * 1000; // vida absoluta de la sesión (demo)
 export const MAX_FAILED_ATTEMPTS = 5;
 export const LOCK_SECONDS = 30;
@@ -41,10 +42,14 @@ interface PortalAuthValue {
   lockUntil: number | null;
   failedAttempts: number;
   audit: AuditEntry[];
+  /** Segundos restantes cuando la sesión está por expirar por inactividad (null = sin aviso) */
+  idleSecondsLeft: number | null;
   login: (memberNo: string, password: string) => LoginResult;
   verifyMfa: (code: string) => boolean;
   cancelMfa: () => void;
   logout: (reason?: string) => void;
+  /** El socio confirma que sigue activo y la sesión se extiende */
+  extendSession: () => void;
   /** Step-up authentication (demo): re-verifica la contraseña actual */
   stepUp: (password: string) => boolean;
   addAudit: (event: string, detail: string) => void;
@@ -74,8 +79,11 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
   const [pendingMfa, setPendingMfa] = useState(false);
   const [lockUntil, setLockUntil] = useState<number | null>(null);
   const [failedAttempts, setFailedAttempts] = useState(0);
+  const [idleSecondsLeft, setIdleSecondsLeft] = useState<number | null>(null);
   const [audit, setAudit] = useState<AuditEntry[]>(mockAudit);
   const idleTimer = useRef<number | null>(null);
+  /** Mientras el aviso de inactividad está visible, la actividad no extiende en silencio */
+  const warningActive = useRef(false);
 
   const addAudit = useCallback((event: string, detail: string) => {
     setAudit((prev) => [
@@ -93,27 +101,60 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
   }, []);
 
-  /* Vigilancia de inactividad + expiración (DEMO de lo que haría el backend) */
+  /* Vigilancia de inactividad + expiración (DEMO de lo que haría el backend).
+     - La actividad renueva la sesión… excepto cuando el aviso está visible:
+       entonces el socio debe confirmarlo explícitamente (patrón bancario).
+     - A 60 s del límite se muestra la cuenta regresiva. */
   useEffect(() => {
     if (!member) return;
     const touch = () => {
+      if (warningActive.current) return; // exige confirmación explícita
       const s = readSession();
       if (s) persist();
     };
     const events: (keyof WindowEventMap)[] = ["mousemove", "keydown", "click", "scroll"];
     events.forEach((e) => window.addEventListener(e, touch, { passive: true }));
+
     idleTimer.current = window.setInterval(() => {
-      const s = readSession();
+      let s: SessionPayload | null = null;
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (raw) s = JSON.parse(raw) as SessionPayload;
+      } catch {
+        s = null; // almacenamiento corrupto → tratar como sesión inválida
+      }
       if (!s) {
         setMember(null);
+        setIdleSecondsLeft(null);
+        warningActive.current = false;
         sessionStorage.removeItem(SESSION_KEY);
+        return;
       }
-    }, 20_000);
+      const now = Date.now();
+      const idle = now - s.lastActivity;
+      if (now > s.expiresAt || idle >= IDLE_LIMIT_MS) {
+        sessionStorage.removeItem(SESSION_KEY);
+        setMember(null);
+        setIdleSecondsLeft(null);
+        warningActive.current = false;
+        addAudit("Sesión expirada", "Cierre automático por inactividad o tiempo máximo");
+        return;
+      }
+      const remaining = IDLE_LIMIT_MS - idle;
+      if (remaining <= WARN_WINDOW_MS) {
+        warningActive.current = true;
+        setIdleSecondsLeft(Math.max(1, Math.ceil(remaining / 1000)));
+      } else if (warningActive.current) {
+        warningActive.current = false;
+        setIdleSecondsLeft(null);
+      }
+    }, 1000);
+
     return () => {
       events.forEach((e) => window.removeEventListener(e, touch));
       if (idleTimer.current) window.clearInterval(idleTimer.current);
     };
-  }, [member, persist]);
+  }, [member, persist, addAudit]);
 
   /* Desbloqueo automático tras el periodo de bloqueo */
   useEffect(() => {
@@ -192,6 +233,13 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
     setMember((m) => (m ? { ...m, ...patch } : m));
   }, []);
 
+  const extendSession = useCallback(() => {
+    persist(); // renueva lastActivity + expiresAt
+    warningActive.current = false;
+    setIdleSecondsLeft(null);
+    addAudit("Sesión extendida", "El socio confirmó actividad");
+  }, [persist, addAudit]);
+
   const value = useMemo(
     () => ({
       member,
@@ -199,15 +247,17 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
       lockUntil,
       failedAttempts,
       audit,
+      idleSecondsLeft,
       login,
       verifyMfa,
       cancelMfa,
       logout,
+      extendSession,
       stepUp,
       addAudit,
       updateMember,
     }),
-    [member, pendingMfa, lockUntil, failedAttempts, audit, login, verifyMfa, cancelMfa, logout, stepUp, addAudit, updateMember]
+    [member, pendingMfa, lockUntil, failedAttempts, audit, idleSecondsLeft, login, verifyMfa, cancelMfa, logout, extendSession, stepUp, addAudit, updateMember]
   );
 
   return <PortalAuthContext.Provider value={value}>{children}</PortalAuthContext.Provider>;

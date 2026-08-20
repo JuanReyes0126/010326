@@ -85,10 +85,11 @@ oficial, basta con actualizar esas variables y sustituir el componente
   (`FinancialService`/`Organization`) con **solo datos confirmados**, robots.txt y sitemap.xml.
 - **Performance**: imágenes lazy, fuentes con `preconnect`, sin dependencias innecesarias.
 - **Seguridad**: honeypot + rate limiting básico en el formulario, endpoint configurable,
-  sin secretos en el repositorio. Recomendado: HTTPS y cabeceras de seguridad en el hosting
-  (CSP, X-Frame-Options…) vía Vercel.
-- **Portal de socios** (`/acceso`): preparado como futura funcionalidad; sin sistema
-  financiero ficticio.
+  sin secretos en el repositorio. Cabeceras de seguridad ya configuradas en `vercel.json`
+  (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy).
+- **Portal del Socio** (`/portal`): demo completa con datos ficticios claramente marcados.
+  **No apto para datos reales** hasta implementar el backend — ver
+  `docs/PORTAL_ARCHITECTURE.md`.
 
 ## Publicar en GitHub
 
@@ -117,6 +118,24 @@ que compila el proyecto automáticamente en cada push y verifica que nada se rom
 2. Framework: **Vite** (detectado automáticamente).
 3. Configurar las variables de entorno si aplica.
 4. `npm install` + `npm run build` → publicar `dist/`.
+5. `vercel.json` aplica automáticamente las cabeceras de seguridad y el cacheo de assets.
+
+## Optimización pendiente de imágenes (WebP)
+
+Las fotografías actuales viven en un host externo (`image.qwenlm.ai`). Para eliminar esa
+dependencia y mejorar LCP/peso, descargarlas y servirlas localmente en WebP:
+
+```bash
+mkdir -p public/img
+# 1) Descargar cada imagen (URLs en src/data/siteConfig.ts → images)
+curl -o public/img/santiago.png "https://image.qwenlm.ai/generated-images/6ff5f9a0-60e8-477a-b9f9-32a0968dadab/_result.png"
+# 2) Convertir a WebP (requiere cwebp: brew install webp / apt install webp)
+cwebp -q 82 -m 6 public/img/santiago.png -o public/img/santiago.webp
+# 3) Repetir con el resto y actualizar las rutas en `images` (siteConfig.ts)
+```
+
+Cuando todas estén en `public/img/`, eliminar `https://image.qwenlm.ai` del `img-src`
+de la CSP en `vercel.json`.
 
 ## Próximos pasos con la institución
 

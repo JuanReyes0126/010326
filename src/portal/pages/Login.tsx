@@ -28,6 +28,7 @@ export function PortalLogin() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [lockLeft, setLockLeft] = useState(0);
+  const [showCreds, setShowCreds] = useState(false);
 
   useEffect(() => {
     if (member) navigate("/portal/inicio", { replace: true });
@@ -193,15 +194,47 @@ export function PortalLogin() {
                 <a href="tel:+18298648524" className="link-line font-extrabold text-primary-dark">Llámanos al (829) 864-8524</a>
               </p>
 
-              <div className="mt-6 rounded-lg border border-dashed border-warning/50 bg-warning/6 p-4">
-                <p className="text-[11px] font-black uppercase tracking-[0.14em] text-warning">Credenciales de demostración</p>
-                <p className="mt-2 text-[13px] font-semibold leading-relaxed text-inktext/80">
-                  Socio: <code className="rounded bg-background px-1.5 py-0.5 font-mono font-bold">{DEMO_CREDENTIALS.memberNo}</code>
-                  <br />
-                  Contraseña: <code className="rounded bg-background px-1.5 py-0.5 font-mono font-bold">{DEMO_CREDENTIALS.password}</code>
-                  <br />
-                  Código MFA: <code className="rounded bg-background px-1.5 py-0.5 font-mono font-bold">{DEMO_CREDENTIALS.mfaCode}</code>
-                </p>
+              {/* Credenciales demo: ocultas tras un disclosure para no imprimirlas en pantalla */}
+              <div className="mt-6 overflow-hidden rounded-lg border border-dashed border-warning/50 bg-warning/6">
+                <button
+                  type="button"
+                  onClick={() => setShowCreds((v) => !v)}
+                  aria-expanded={showCreds}
+                  aria-controls="demo-creds"
+                  className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon name="eye" className="h-4.5 w-4.5 text-warning" />
+                    <span className="text-[11px] font-black uppercase tracking-[0.14em] text-warning">
+                      Credenciales de demostración
+                    </span>
+                  </span>
+                  <Icon
+                    name="chevron"
+                    className={cx("h-4 w-4 flex-none text-warning transition-transform duration-300", showCreds && "rotate-90")}
+                    strokeWidth={2.4}
+                  />
+                </button>
+                <div
+                  id="demo-creds"
+                  className={cx(
+                    "grid transition-all duration-300 ease-out",
+                    showCreds ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  )}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-4 pb-4 text-[13px] font-semibold leading-relaxed text-inktext/80">
+                      Socio: <code className="rounded bg-background px-1.5 py-0.5 font-mono font-bold">{DEMO_CREDENTIALS.memberNo}</code>
+                      <br />
+                      Contraseña: <code className="rounded bg-background px-1.5 py-0.5 font-mono font-bold">{DEMO_CREDENTIALS.password}</code>
+                      <br />
+                      Código MFA: <code className="rounded bg-background px-1.5 py-0.5 font-mono font-bold">{DEMO_CREDENTIALS.mfaCode}</code>
+                      <span className="mt-2 block text-[11.5px] font-semibold text-muted">
+                        Solo para evaluar la demo. En producción no existirían credenciales visibles.
+                      </span>
+                    </p>
+                  </div>
+                </div>
               </div>
             </>
           ) : (

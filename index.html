@@ -56,81 +56,9 @@
 
     <!-- Datos estructurados: SOLO información institucional confirmada.
          Sede Gurabo con coordenadas aproximadas (PENDING confirmación exacta).
-         Pedro García y Maimón sin coordenadas (no confirmadas). -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": ["FinancialService", "Organization"],
-        "@id": "https://www.coopsanfranciscojavier.com.do/#org",
-        "name": "Cooperativa San Francisco Javier, INC.",
-        "alternateName": "Cooperativa San Francisco Javier",
-        "description": "Cooperativa de ahorro y crédito en Santiago de los Caballeros, República Dominicana, con sede principal en Gurabo y sucursales en Pedro García y Maimón.",
-        "telephone": "+1-829-864-8524",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Carretera Luperón esquina Calle Olivo, frente a Trébol II, Los Cerros de Gurabo",
-          "addressLocality": "Santiago de los Caballeros",
-          "addressRegion": "Santiago",
-          "addressCountry": "DO"
-        },
-        "geo": { "@type": "GeoCoordinates", "latitude": 19.453, "longitude": -70.653 },
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=Carretera+Luper%C3%B3n+esquina+Calle+Olivo+Los+Cerros+de+Gurabo+Santiago+Rep%C3%BAblica+Dominicana",
-        "areaServed": [
-          "Santiago de los Caballeros",
-          "Gurabo",
-          "Pedro García",
-          "Maimón"
-        ],
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "08:00",
-            "closes": "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Saturday",
-            "opens": "08:00",
-            "closes": "12:00"
-          }
-        ],
-        "location": [
-          {
-            "@type": "FinancialService",
-            "name": "Cooperativa San Francisco Javier — Sede Principal Gurabo",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Carretera Luperón esquina Calle Olivo, frente a Trébol II, Los Cerros de Gurabo",
-              "addressLocality": "Santiago de los Caballeros",
-              "addressRegion": "Santiago",
-              "addressCountry": "DO"
-            },
-            "geo": { "@type": "GeoCoordinates", "latitude": 19.453, "longitude": -70.653 },
-            "telephone": "+1-829-864-8524"
-          },
-          {
-            "@type": "FinancialService",
-            "name": "Cooperativa San Francisco Javier — Sucursal Pedro García",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Pedro García",
-              "addressRegion": "Santiago",
-              "addressCountry": "DO"
-            }
-          },
-          {
-            "@type": "FinancialService",
-            "name": "Cooperativa San Francisco Javier — Sucursal Maimón",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Maimón",
-              "addressCountry": "DO"
-            }
-          }
-        ]
-      }
-    </script>
+         Pedro García y Maimón sin coordenadas (no confirmadas).
+         Archivo externo: compatible con CSP estricta y cacheable. -->
+    <script type="application/ld+json" src="/schema.json"></script>
   </head>
   <body>
     <div id="root"></div>
