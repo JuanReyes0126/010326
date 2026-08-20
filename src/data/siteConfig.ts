@@ -60,12 +60,16 @@ export const contactInfo = {
     "Los Cerros de Gurabo",
     "Santiago de los Caballeros, República Dominicana",
   ],
+  /* VERIFICADO: ficha oficial de Google (place_id obtenido del listado público
+     de Google/Waze de la cooperativa, con teléfono coincidente (829) 864-8524).
+     Coordenadas 19.4796, -70.6657 decodificadas del plus code oficial F8HM+RQM
+     (estándar Open Location Code). */
+  placeId: "ChIJD67Q3KbFsY4RfyTEWhTz2s4",
+  coords: { lat: 19.4796, lng: -70.6657 },
   directionsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Carretera+Luper%C3%B3n+esquina+Calle+Olivo+Los+Cerros+de+Gurabo+Santiago+Rep%C3%BAblica+Dominicana",
-  // PENDING: sustituir por las coordenadas exactas de la sede.
-  // Solución de mapas sin API key (OpenStreetMap).
+    "https://www.google.com/maps/dir/?api=1&destination_place_id=ChIJD67Q3KbFsY4RfyTEWhTz2s4",
   mapEmbedUrl:
-    "https://www.openstreetmap.org/export/embed.html?bbox=-70.6680%2C19.4455%2C-70.6380%2C19.4605&layer=mapnik&marker=19.4530%2C-70.6530",
+    "https://www.google.com/maps?q=place_id:ChIJD67Q3KbFsY4RfyTEWhTz2s4&output=embed",
 };
 
 /* ---------- Horario (dato público confirmado) ---------- */
