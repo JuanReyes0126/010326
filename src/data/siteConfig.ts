@@ -15,7 +15,7 @@ export type IconName =
   | "arrow" | "arrowUpRight" | "home" | "car" | "graduation" | "briefcase"
   | "pulse" | "users" | "shield" | "book" | "scale" | "handHeart"
   | "eye" | "sprout" | "doc" | "check" | "menu" | "close" | "chevron"
-  | "user" | "card" | "lock" | "mail" | "directions" | "chat" | "calendar";
+  | "user" | "card" | "lock" | "mail" | "directions" | "chat" | "calendar" | "bell";
 
 /* ---------- Identidad ---------- */
 export const site = {

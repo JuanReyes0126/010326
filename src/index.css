@@ -314,6 +314,14 @@ input[type="range"]::-moz-range-thumb {
 /* Barra de progreso de navegación */
 .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); z-index: 80; transform-origin: 0 50%; }
 
+/* ---------- Impresión de estados de cuenta (Portal) ---------- */
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 2rem; }
+  .no-print { display: none !important; }
+}
+
 /* ---------- Accesibilidad: movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
