@@ -8,7 +8,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { DEMO_CREDENTIALS, mockAudit, mockMember } from "../data/mock";
+import { mockAudit, mockMember } from "../data/mock";
+import { DEMO_CREDENTIALS } from "../data/demoCredentials";
 import type { AuditEntry, Member } from "../types";
 
 /* ============================================================
@@ -173,6 +174,12 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
       if (lockUntil && Date.now() < lockUntil) {
         return { ok: false, error: "Demasiados intentos. Espera antes de volver a intentarlo." };
       }
+      if (!DEMO_CREDENTIALS) {
+        return {
+          ok: false,
+          error: "El acceso interactivo no está disponible en este entorno. La autenticación real requiere el backend de la cooperativa.",
+        };
+      }
       const valid = memberNo.trim() === DEMO_CREDENTIALS.memberNo && password === DEMO_CREDENTIALS.password;
       if (!valid) {
         const attempts = failedAttempts + 1;
@@ -198,7 +205,7 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
 
   const verifyMfa = useCallback(
     (code: string): boolean => {
-      if (code.trim() !== DEMO_CREDENTIALS.mfaCode) return false;
+      if (!DEMO_CREDENTIALS || code.trim() !== DEMO_CREDENTIALS.mfaCode) return false;
       setPendingMfa(false);
       setMember(mockMember);
       persist();
@@ -222,7 +229,7 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
 
   const stepUp = useCallback(
     (password: string): boolean => {
-      const ok = password === DEMO_CREDENTIALS.password;
+      const ok = DEMO_CREDENTIALS !== null && password === DEMO_CREDENTIALS.password;
       if (ok) addAudit("Verificación adicional (step-up)", "Operación sensible autorizada");
       return ok;
     },

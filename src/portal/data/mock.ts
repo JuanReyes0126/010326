@@ -26,12 +26,8 @@ import type {
   Transaction,
 } from "../types";
 
-/* ---------- Credenciales DEMO (solo para la demostración) ---------- */
-export const DEMO_CREDENTIALS = {
-  memberNo: "0001234",
-  password: "Demo2024!",
-  mfaCode: "123456",
-};
+/* Las credenciales demo viven en `demoCredentials.ts` y solo existen
+   en el entorno de desarrollo (jamás en el bundle de producción). */
 
 /* ---------- Utilidades de fecha (es-DO) ---------- */
 export function fmtDate(iso: string): string {

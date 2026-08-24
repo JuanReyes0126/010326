@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Logo } from "../../components/Logo";
 import { Icon } from "../../components/Icons";
 import { usePortalAuth, MAX_FAILED_ATTEMPTS, LOCK_SECONDS } from "../lib/auth";
-import { DEMO_CREDENTIALS } from "../data/mock";
+import { DEMO_CREDENTIALS } from "../data/demoCredentials";
 import { DemoBadge } from "../components/ui";
 import { cx, usePageMeta } from "../../lib/utils";
 
@@ -195,6 +195,7 @@ export function PortalLogin() {
               </p>
 
               {/* Credenciales demo: ocultas tras un disclosure para no imprimirlas en pantalla */}
+              {DEMO_CREDENTIALS && (
               <div className="mt-6 overflow-hidden rounded-lg border border-dashed border-warning/50 bg-warning/6">
                 <button
                   type="button"
@@ -236,6 +237,7 @@ export function PortalLogin() {
                   </div>
                 </div>
               </div>
+              )}
             </>
           ) : (
             <>
@@ -271,9 +273,11 @@ export function PortalLogin() {
                   Volver
                 </button>
               </form>
+              {DEMO_CREDENTIALS && (
               <p className="mt-4 text-center text-[12px] text-muted">
                 Demo: usa el código <code className="rounded bg-background px-1.5 py-0.5 font-mono font-bold">{DEMO_CREDENTIALS.mfaCode}</code>
               </p>
+              )}
             </>
           )}
 
